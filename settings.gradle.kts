@@ -35,3 +35,7 @@ plugins {
 include(":androidApp")
 include(":shared")
 include(":desktopApp")
+include(":core:navigation")
+include(":core:coroutines")
+include(":core:date")
+include(":core:resources")

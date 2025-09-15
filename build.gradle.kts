@@ -13,5 +13,6 @@ plugins {
     alias(libs.plugins.kotlinJvm) apply(false)
     alias(libs.plugins.aboutLibraries) apply false
     alias(libs.plugins.androidTest) apply false
+    alias(libs.plugins.androidKotlinMultiplatformLibrary) apply false
 //    alias(libs.plugins.baselineProfile) apply false
 }
