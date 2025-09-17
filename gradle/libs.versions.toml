@@ -1,5 +1,5 @@
 [versions]
-agp = "8.12.3"
+agp = "8.13.0"
 android-targetSdk = "36"
 android-compileSdk = "36"
 android-minSdk = "26"
@@ -52,12 +52,20 @@ kotlinStdlib = "2.2.10"
 kotlinTest = "2.2.10"
 runner = "1.7.0"
 core = "1.7.0"
+composeBom = "2025.09.00"
 
 [libraries]
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+androidx-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+androidx-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+androidx-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
+androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+androidx-material3 = { group = "androidx.compose.material3", name = "material3" }
 aboutlibraries_compose = { module = "com.mikepenz:aboutlibraries-compose-m3", version.ref = "aboutlibraries" }
 android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "androidGradlePlugin" }
 androidx-activity = { module = "androidx.activity:activity", version = "androidx-activity" }
-androidx-ui-tooling = { module = "androidx.compose.ui:ui-tooling", version.ref = "uitoolingandroid" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
 androidx-benchmark-macro-junit4 = { group = "androidx.benchmark", name = "benchmark-macro-junit4", version.ref = "baselineprofile" }
 androidx-core = { module = "androidx.core:core-ktx", version.ref = "androidx-core" }
@@ -108,6 +116,10 @@ androidx-runner = { group = "androidx.test", name = "runner", version.ref = "run
 core = { group = "androidx.test", name = "core", version.ref = "core" }
 
 [plugins]
+estanteapp-composeMultiplatform = { id = "dev.igordesouza.estanteapp.compose-multiplatform" }
+estanteapp-multiplatform = { id = "dev.igordesouza.estanteapp.multiplatform" }
+estanteapp-codeAnalysis = { id = "dev.igordesouza.estanteapp.code-analysis" }
+
 aboutLibraries = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "aboutlibraries" }
 androidApplication = { id = "com.android.application", version.ref = "androidGradlePlugin" }
 androidLibrary = { id = "com.android.library", version.ref = "androidGradlePlugin" }

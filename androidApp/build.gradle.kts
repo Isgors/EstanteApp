@@ -1,24 +1,25 @@
 @file:Suppress("UnstableApiUsage")
-
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import extension.getAndroidVersionCode
+import extension.getVersionName
 
 plugins {
-    alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidApplication)
-    alias(libs.plugins.composeMultiplatform)
+    alias(libs.plugins.kotlinAndroid)
+    alias(libs.plugins.estanteapp.codeAnalysis)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.aboutLibraries)
 }
 
 android {
     namespace = "dev.igordesouza.estanteapp.android"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
 
+    defaultConfig.targetSdk = libs.versions.android.targetSdk.get().toInt()
     defaultConfig {
+        compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
-        targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 1
-        versionName = "1.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        versionName = getVersionName()
+        versionCode = getAndroidVersionCode()
     }
 
     buildFeatures {
@@ -34,19 +35,20 @@ android {
     buildTypes {
         getByName("release") {
             isMinifyEnabled = true
+            isDebuggable = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
 }
 
 kotlin {
-    androidTarget {
-        compilerOptions.jvmTarget.assign(JvmTarget.JVM_17)
-    }
     jvmToolchain(17)
 }
 
 dependencies {
-    debugImplementation(compose.uiTooling)
     implementation(projects.shared)
 
     implementation(libs.splashscreen)
@@ -54,12 +56,6 @@ dependencies {
     implementation(libs.koin.compose)
     implementation(libs.koin.core)
     implementation(libs.koin.android)
-    implementation(libs.billing)
-    implementation(libs.revenuecat.core)
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.crashlytics)
-    implementation(libs.firebase.perf)
     implementation(libs.compose.runtime)
 }
-
 
