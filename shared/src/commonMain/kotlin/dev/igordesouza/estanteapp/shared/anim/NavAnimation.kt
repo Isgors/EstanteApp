@@ -1,4 +1,4 @@
-package dev.koga.deeplinklauncher.shared.anim
+package dev.igordesouza.estanteapp.shared.anim
 
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn

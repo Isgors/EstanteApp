@@ -8,10 +8,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 @Composable
-fun EstanteAppPreviewTheme(content: @Composable () -> Unit) {
-    val isDark = isSystemInDarkTheme()
-
-    EstanteAppTheme(isDarkTheme = isDark) {
+fun EstanteAppPreviewTheme(
+    isDarkTheme: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -> Unit,
+) {
+    EstanteAppTheme(isDarkTheme = isDarkTheme) {
         Column(modifier = Modifier.background(color = MaterialTheme.colorScheme.background)) {
             content()
         }
